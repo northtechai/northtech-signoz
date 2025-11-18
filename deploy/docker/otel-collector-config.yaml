@@ -12,6 +12,18 @@ receivers:
         endpoint: 0.0.0.0:4317
       http:
         endpoint: 0.0.0.0:4318
+  # Docker container logs receiver
+  filelog:
+    include: [/var/lib/docker/containers/*/*-json.log]
+    poll_interval: 200ms
+    start_at: end
+    include_file_name: false
+    include_file_path: false
+    operators:
+      - id: container-parser
+        type: container
+        format: docker
+        add_metadata_from_filepath: false
   prometheus:
     config:
       global:
@@ -103,7 +115,7 @@ service:
       processors: [batch]
       exporters: [signozclickhousemetrics, signozmeter]
     logs:
-      receivers: [otlp]
+      receivers: [otlp, filelog]
       processors: [batch]
       exporters: [clickhouselogsexporter, signozmeter]
     metrics/meter:
