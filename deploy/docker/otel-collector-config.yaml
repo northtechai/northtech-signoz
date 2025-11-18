@@ -18,12 +18,30 @@ receivers:
     poll_interval: 200ms
     start_at: end
     include_file_name: false
-    include_file_path: false
+    include_file_path: true
     operators:
-      - id: container-parser
-        type: container
-        format: docker
-        add_metadata_from_filepath: false
+      - id: parser-docker
+        type: json_parser
+        parse_from: body
+        parse_to: attributes
+        timestamp:
+          parse_from: attributes.time
+          layout_type: gotime
+          layout: '2006-01-02T15:04:05.999999999Z'
+      - id: extract-metadata-from-filepath
+        type: regex_parser
+        regex: '^/var/lib/docker/containers/(?P<container_id>[^/]+)/.*\.log$'
+        parse_from: attributes["log.file.path"]
+      - id: move-log-body
+        type: move
+        from: attributes.log
+        to: body
+      - id: remove-time
+        type: remove
+        field: attributes.time
+      - id: remove-stream
+        type: remove
+        field: attributes.stream
   prometheus:
     config:
       global:
