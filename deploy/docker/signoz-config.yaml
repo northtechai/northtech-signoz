@@ -1,0 +1,24 @@
+##################### Emailing #####################
+emailing:
+  # Mail gönderimini aktif et
+  enabled: true
+  templates:
+    # Email template'leri için dizin
+    directory: /root/templates
+  smtp:
+    address: smtp.gmail.com:587
+    from: "SigNoz <aliustunelnorthtech@gmail.com>"
+    hello: localhost
+    headers: {}
+    auth:
+      username: aliustunelnorthtech@gmail.com
+      password: pyqbklszyqcloglr
+      secret: ""
+      identity: ""
+    tls:
+      enabled: false
+      insecure_skip_verify: true 
+      ca_file_path: ""
+      key_file_path: ""
+      cert_file_path: ""
+

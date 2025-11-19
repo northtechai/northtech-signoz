@@ -115,12 +115,14 @@ services:
     container_name: signoz
     command:
       - --config=/root/config/prometheus.yml
+      - --config=/root/config/signoz-config.yaml
     ports:
       - "8695:8080" # signoz port
     #   - "6060:6060"     # pprof port
     volumes:
       - ../common/signoz/prometheus.yml:/root/config/prometheus.yml
       - ../common/dashboards:/root/config/dashboards
+      - ./signoz-config.yaml:/root/config/signoz-config.yaml
       - sqlite:/var/lib/signoz/
     environment:
       - SIGNOZ_ALERTMANAGER_PROVIDER=signoz
@@ -132,6 +134,16 @@ services:
       - TELEMETRY_ENABLED=true
       - DEPLOYMENT_TYPE=docker-standalone-amd
       - DOT_METRICS_ENABLED=true
+      # Emailing Configuration
+      - SIGNOZ_EMAILING_ENABLED=true
+      - SIGNOZ_EMAILING_TEMPLATES_DIRECTORY=/root/templates
+      - SIGNOZ_EMAILING_SMTP_ADDRESS=smtp.gmail.com:587
+      - SIGNOZ_EMAILING_SMTP_FROM=SigNoz <aliustunelnorthtech@gmail.com>
+      - SIGNOZ_EMAILING_SMTP_HELLO=localhost
+      - SIGNOZ_EMAILING_SMTP_AUTH_USERNAME=aliustunelnorthtech@gmail.com
+      - SIGNOZ_EMAILING_SMTP_AUTH_PASSWORD=pyqbklszyqcloglr
+      - SIGNOZ_EMAILING_SMTP_TLS_ENABLED=false
+      - SIGNOZ_EMAILING_SMTP_TLS_INSECURE_SKIP_VERIFY=true
     healthcheck:
       test:
         - CMD
